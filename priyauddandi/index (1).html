@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Kanban board built with vanilla HTML, CSS and JavaScript" />
+  <title>TaskFlow | Kanban Board</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <h1 class="logo">Task<span>Flow</span></h1>
+
+    <div class="controls">
+      <input id="search" type="search" placeholder="Search cards  ( / )" aria-label="Search cards" />
+      <select id="priorityFilter" aria-label="Filter by priority">
+        <option value="all">all priorities</option>
+        <option value="high">High</option>
+        <option value="medium">Medium</option>
+        <option value="low">Low</option>
+      </select>
+      <button id="undoBtn" class="btn" title="Undo (Ctrl+Z)" aria-label="Undo">↶ Undo</button>
+      <button id="redoBtn" class="btn" title="Redo (Ctrl+Y)" aria-label="Redo">↷ Redo</button>
+      <button id="exportBtn" class="btn" title="Download backup">Export</button>
+      <button id="importBtn" class="btn" title="Load backup">Import</button>
+      <input id="importFile" type="file" accept="application/json" hidden />
+      <button id="themeBtn" class="btn" aria-label="Toggle theme">🌙</button>
+    </div>
+  </header>
+
+  <section class="progress-wrap" aria-label="Progress">
+    <div class="progress-text">
+      <span id="progressLabel">0 of 0 tasks done</span>
+      <span id="progressPercent">0%</span>
+    </div>
+    <div class="progress-bar">
+      <div id="progressFill"></div>
+    </div>
+  </section>
+
+  <main id="board" class="board" aria-label="Kanban board"></main>
+
+  <!-- Card form modal -->
+  <dialog id="cardDialog">
+    <form id="cardForm" method="dialog" novalidate>
+      <h2 id="dialogTitle">New card</h2>
+
+      <label for="cardTitle">Title *</label>
+      <input id="cardTitle" maxlength="80" placeholder="e.g. Finish landing page" required />
+      <small id="titleError" class="error" role="alert"></small>
+
+      <label for="cardDesc">description</label>
+
+      <textarea id="cardDesc" rows="3" maxlength="300" placeholder="Optional details"></textarea>
+
+      <div class="row">
+        <div>
+          <label for="cardPriority">Priority</label>
+          <select id="cardPriority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+        <div>
+          <label for="cardDue">Due date</label>
+          <input id="cardDue" type="date" />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="cancelBtn" class="btn">Cancel</button>
+        <button type="submit" class="btn primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
