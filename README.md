@@ -28,7 +28,7 @@
 ### Run Locally
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com
+   git clone https://github.com/lakshmipriya8370-alt/Kanban-App.git
    ```
 2. **Navigate into the project folder:**
    ```bash
